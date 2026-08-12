@@ -5,23 +5,24 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
 
-        try (EntityManagerFactory emf =
-                     Persistence.createEntityManagerFactory("supabasePU")) {
+        try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("supabasePU")) {
 
-            /*Entity Manager*/
-            EntityManager em = null;
-
-            em = emf.createEntityManager();
+            EntityManager em = emf.createEntityManager();
 
             em.getTransaction().begin();
 
-            Cliente cliente = new Cliente();
-            cliente.setId(1);
+            usuario us1 = new usuario();
+
+            us1.setNombre("juan");
+            us1.setId(12);
+            us1.setEdad(12);
+            em.persist(us1);
 
             em.getTransaction().commit();
 
+            em.close();
         }
     }
 }
